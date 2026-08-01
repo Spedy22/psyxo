@@ -1,13 +1,23 @@
 :root {
   --cubic-bezier: cubic-bezier(0.4, 0, 0.2, 1);
   --second-family: "Seymour One", sans-serif;
+
+  --general-white: #1d4e6d;
+  --second-white: #5d86a3;
+
+  --button-active: #cbeeff;
+  --color-btn: #2d607e;
 }
 body {
   font-family: Montserrat, sans-serif;
-  background-color: rgb(100, 105, 125);
   overflow-x: hidden;
-}
 
+  background:
+    radial-gradient(circle at 10% 20%, #ffffff 0, transparent 30%),
+    radial-gradient(circle at 90% 10%, #d7f3ff 0, transparent 35%),
+    radial-gradient(circle at 50% 70%, #c4ebff 0, transparent 40%), #eef9ff;
+  height: 10200px;
+}
 /* * {
   outline: 1px solid wheat;
 } */
@@ -133,10 +143,10 @@ label {
 .header__title {
   margin-bottom: 80px;
 
-  font-family: "DM Sans", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 110px;
   font-weight: 900;
-  color: white;
+  color: var(--general-white);
 
   @media screen and (min-width: 1215px) {
     font-size: 130px;
@@ -175,7 +185,7 @@ label {
   margin-bottom: 20px;
   font-size: 40px;
   font-weight: 700;
-  color: #d5d7db;
+  color: var(--second-white);
   @media screen and (max-width: 1214px) {
     font-size: 28px;
   }
@@ -198,7 +208,8 @@ label {
 
   border-radius: 50%;
 
-  background-color: rgb(131, 128, 128);
+  border: 8px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 25px 60px rgba(97, 170, 214, 0.25);
 
   @media screen and (min-width: 1215px) {
     bottom: 120px;
@@ -233,18 +244,23 @@ label {
   }
 }
 
+/* BUTTON */
+
 .header__button {
   padding: 20px;
   border-radius: 14px;
-  background-color: #d5d7db;
-  color: rgb(100, 105, 125);
-  border: none;
-  transition: background-color 250ms var(--cubic-bezier);
+  background-color: #dff4ff;
+  color: var(--color-btn);
+  border: 2px solid var(--general-white);
+
+  box-shadow: 0 12px 30px rgba(96, 171, 214, 0.2);
 }
 
 .header__button:hover,
 .header__button:focus {
-  background-color: #f4f5f7;
+  background-color: var(--button-active);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(96, 171, 214, 0.3);
 }
 
 .header__button.header__item {
@@ -252,16 +268,17 @@ label {
   margin-top: 50px;
 }
 
-/* ANIMATION HEADER */
-/* SCROLL ANIMATION */
+/* REVEAL ANIMATION */
 
 .reveal {
   opacity: 0;
+
   transition:
     opacity 800ms var(--cubic-bezier),
     transform 800ms var(--cubic-bezier),
-    filter 800ms var(--cubic-bezier);
-
+    filter 800ms var(--cubic-bezier),
+    background-color 250ms var(--cubic-bezier),
+    box-shadow 250ms var(--cubic-bezier);
   filter: blur(10px);
 }
 
@@ -283,9 +300,11 @@ label {
 
 .reveal.active {
   opacity: 1;
-  transform: translate(0);
+  transform: none;
   filter: blur(0);
 }
+
+/* DELAY */
 
 .header__item:nth-child(1) {
   transition-delay: 100ms;
@@ -301,4 +320,8 @@ label {
 
 .header__item:nth-child(4) {
   transition-delay: 400ms;
+}
+
+.header__item.header__button {
+  transition-delay: 0ms;
 }
