@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,40 +13,692 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+    />
     <link rel="stylesheet" href="src/style.css" />
-    <title>portfolio</title>
+    <title>Эльнара Павленко — психолог</title>
   </head>
   <body>
-    <header class="header container">
-      <h1 class="header__title reveal reveal--top">ПСИХОЛОГ ЭЛЬНАРА</h1>
-      <ul class="header__list">
-        <li class="header__item reveal reveal--left">7+ лет опыта</li>
-        <li class="header__item reveal reveal--left">
-          4000+ личных консультаций
+    <header class="header">
+      <div class="container header__container">
+        <a href="#home" class="header__logo--container">
+          <p class="header__logo">Эльнара Павленко</p>
+          <span>психолог</span>
+        </a>
+        <ul class="header__list">
+          <li class="header__item">
+            <a href="#about">Обо мне</a>
+          </li>
+
+          <li class="header__item">
+            <a href="#certificates">Образование</a>
+          </li>
+
+          <li class="header__item">
+            <a href="#methods">Подходы</a>
+          </li>
+
+          <li class="header__item">
+            <a href="#contact">Контакты</a>
+          </li>
+        </ul>
+        <a class="header__button" href="#contact">
+          <span class="header__button--circle"></span>
+          Записаться
+        </a>
+
+        <button class="header__button--burger" type="button">
+          <svg class="header__button--burger-svg">
+            <use href="./src/img/symbol-defs.svg#icon-menu"></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main class="main container" id="home">
+      <section class="home">
+        <div class="home__title--wrapper">
+          <h1 class="home__title">Психотерапия, основанная на</h1>
+          <span class="home__title span">доказательствах</span>
+          <p class="home__subtitle">
+            Меня зовут Эльнара Павленко. Я практикующий психолог, работаю в
+            интегративном подходе и использую методы с доказательной базой: КПТ,
+            схема-терапию, DBT, ACT и EMDR.
+          </p>
+        </div>
+        <div class="home__buttons">
+          <div class="home__button--wrapper">
+            <a
+              href="#contact"
+              class="home__button home__button--primary"
+              type="button"
+            >
+              Записаться на консультацию
+              <svg class="icon" width="16" height="16">
+                <use href="./src/img/symbol-defs.svg#icon-arrow-right"></use>
+              </svg>
+            </a>
+
+            <a
+              href="#methods"
+              class="home__button home__button--secondary"
+              type="button"
+            >
+              Узнать о методах
+            </a>
+          </div>
+        </div>
+        <div class="home__time">
+          <div class="home__time--first">
+            <h2 class="home__time--title">Формат</h2>
+            <p class="home__time--subtitle">Онлайн, Google Meet</p>
+          </div>
+          <div class="home__time--last">
+            <h2 class="home__time--title">Длительность</h2>
+            <p class="home__time--subtitle">1 час 15 минут</p>
+          </div>
+        </div>
+        <div class="home__pic--wrapper">
+          <div class="home__pic--border"></div>
+          <picture class="home__pic">
+            <source srcset="./src/img/elnara.jpg" type="image/webp" />
+            <img width="320px" src="./src/img/elnara.jpg" alt="Psychology" />
+          </picture>
+          <div class="home__svg--back">
+            <svg class="home__svg" width="40" height="40">
+              <use href="./src/img/symbol-defs.svg#icon-psi"></use>
+            </svg>
+          </div>
+
+          <div class="home__pic--block">
+            <h2 class="home__pic--title">Эльнара Павленко</h2>
+            <p class="home__pic--subtitle">психлог</p>
+          </div>
+        </div>
+      </section>
+      <section class="about" id="about">
+        <div class="about__head">
+          <div class="about__heading">
+            <h2 class="about__title">Обо мне</h2>
+          </div>
+
+          <p class="about__subtitle">
+            Профессиональная помощь, основанная на понимании человека, бережном
+            отношении и совместной работе.
+          </p>
+        </div>
+
+        <div class="about__content">
+          <div class="about__main">
+            <p class="about__lead">
+              Я Эльнара Павленко, практикующий психолог и действительный член
+              Национальной психологической ассоциации Украины.
+            </p>
+
+            <p class="about__text">
+              Помогаю разобраться с тревогой, паническими атаками,
+              дереализацией, эмоциональными трудностями, расстройствами пищевого
+              поведения, в том числе булимией, ПРЛ, отношениями, последствиями
+              болезненного опыта и внутренними конфликтами. Работаю не только с
+              симптомом, но и с механизмами, которые поддерживают проблему.
+            </p>
+
+            <p class="about__text">
+              В работе использую интегративный подход, сочетая КПТ, DBT,
+              схема-терапию, ACT, EMDR и другие методы в зависимости от запроса
+              и особенностей человека.
+            </p>
+
+            <p class="about__text">
+              Для меня психотерапия не сводится к разговорам «по душам». Это
+              совместная работа, в которой мы стараемся понять, что с вами
+              происходит, почему это происходит и что можно изменить. При этом
+              мне важно не сделать человека зависимым от терапии, а помочь ему
+              постепенно научиться лучше понимать себя и самостоятельно
+              справляться с трудностями.
+            </p>
+
+            <p class="about__text">
+              Мне важно, чтобы рядом со мной человеку было достаточно безопасно
+              говорить о сложном, но при этом терапия оставалась
+              профессиональной, структурированной и направленной на реальные
+              изменения.
+            </p>
+          </div>
+
+          <div class="about__principles">
+            <article class="about__principle">
+              <span class="about__principle-number">01</span>
+              <h3 class="about__principle-title">Индивидуальный подход</h3>
+              <p class="about__principle-text">
+                Подбираю методы работы с учётом вашего запроса, особенностей и
+                жизненного опыта.
+              </p>
+            </article>
+
+            <article class="about__principle">
+              <span class="about__principle-number">02</span>
+              <h3 class="about__principle-title">Безопасное пространство</h3>
+              <p class="about__principle-text">
+                Создаю условия, в которых можно говорить о сложных переживаниях
+                без осуждения.
+              </p>
+            </article>
+
+            <article class="about__principle">
+              <span class="about__principle-number">03</span>
+              <h3 class="about__principle-title">Реальные изменения</h3>
+              <p class="about__principle-text">
+                Работаем над пониманием причин трудностей и развитием навыков
+                самостоятельного преодоления проблем.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="certificates" id="certificates">
+        <div class="certificates__head">
+          <div class="certificates__heading">
+            <h2 class="certificates__title">
+              Образование и профессиональное членство
+            </h2>
+          </div>
+
+          <p class="certificates__subtitle">
+            Профессиональная подготовка и участие в психологическом сообществе —
+            важные составляющие моей практики.
+          </p>
+        </div>
+
+        <div class="certificates__content">
+          <div class="certificates__info">
+            <h3 class="certificates__info-title">
+              Национальный технический университет «Харьковский политехнический
+              институт»
+            </h3>
+
+            <p class="certificates__info-text">
+              Степень бакалавра по специальности «Психология». Образовательная
+              программа аккредитована Министерством образования и науки Украины.
+            </p>
+
+            <span class="certificates__info-line"></span>
+
+            <p class="certificates__info-caption">
+              Высшее образование · Бакалавриат
+            </p>
+          </div>
+
+          <div class="certificates__grid">
+            <!-- Диплом -->
+            <figure class="certificates__card">
+              <div class="certificates__image-wrapper">
+                <a
+                  class="certificates__link"
+                  href="./src/img/diploma.jpg"
+                  data-gallery="certificates"
+                >
+                  <img
+                    class="certificates__image"
+                    src="./src/img/diploma.jpg"
+                    alt="Диплом бакалавра по специальности Психология"
+                    loading="lazy"
+                  />
+
+                  <span class="certificates__image-overlay">
+                    Посмотреть документ
+                  </span>
+                </a>
+              </div>
+
+              <figcaption class="certificates__caption">
+                <span class="certificates__card-number">01</span>
+
+                <div class="certificates__card-info">
+                  <h3 class="certificates__card-title">Диплом бакалавра</h3>
+                  <p class="certificates__card-subtitle">
+                    Специальность «Психология» · 2026
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Членство в ассоциации -->
+            <figure class="certificates__card">
+              <div class="certificates__image-wrapper">
+                <a
+                  class="certificates__link"
+                  href="./src/img/membership.jpg"
+                  data-gallery="certificates"
+                >
+                  <img
+                    class="certificates__image"
+                    src="./src/img/membership.jpg"
+                    alt="Удостоверение о членстве в Национальной психологической ассоциации"
+                    loading="lazy"
+                  />
+
+                  <span class="certificates__image-overlay">
+                    Посмотреть документ
+                  </span>
+                </a>
+              </div>
+
+              <figcaption class="certificates__caption">
+                <span class="certificates__card-number">02</span>
+
+                <div class="certificates__card-info">
+                  <h3 class="certificates__card-title">Членство в НПА</h3>
+                  <p class="certificates__card-subtitle">
+                    Национальная психологическая ассоциация
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="methods" id="methods">
+        <div class="methods__head">
+          <div class="methods__heading">
+            <h2 class="methods__title">Терапевтический подход</h2>
+          </div>
+
+          <p class="methods__subtitle">
+            Я не работаю в рамках одного метода для всех. Подбираю инструменты с
+            учётом вашего запроса, особенностей личности и текущего состояния.
+          </p>
+        </div>
+
+        <div class="methods__content">
+          <div class="methods__intro">
+            <p class="methods__lead">
+              В своей практике я использую интегративный подход, сочетая
+              несколько направлений психотерапии.
+            </p>
+
+            <p class="methods__text">
+              Для меня важно не просто работать с отдельным симптомом, а
+              понимать, почему проблема возникла, что поддерживает её сейчас и
+              какие изменения помогут улучшить качество жизни.
+            </p>
+
+            <p class="methods__text">
+              Терапия строится на совместной работе, уважении к индивидуальности
+              человека и постепенном формировании навыков, которые можно
+              использовать самостоятельно.
+            </p>
+          </div>
+
+          <div class="methods__list">
+            <!-- КПТ -->
+            <details class="methods__item">
+              <summary class="methods__summary">
+                <div class="methods__item-head">
+                  <span class="methods__abbr">КПТ</span>
+                  <h3 class="methods__item-title">
+                    Когнитивно-поведенческая терапия
+                  </h3>
+                </div>
+
+                <span class="methods__icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="methods__body">
+                <p class="methods__description">
+                  Помогает исследовать связь между мыслями, эмоциями и
+                  поведением, замечать неработающие убеждения и формировать
+                  более адаптивные способы реагирования.
+                </p>
+
+                <div class="methods__details">
+                  <div class="methods__column">
+                    <h4 class="methods__label">Основной фокус</h4>
+                    <ul class="methods__points">
+                      <li>Автоматические мысли и убеждения</li>
+                      <li>Связь мыслей, эмоций и поведения</li>
+                      <li>Неработающие модели реагирования</li>
+                      <li>Формирование новых навыков</li>
+                    </ul>
+                  </div>
+
+                  <div class="methods__column">
+                    <h4 class="methods__label">Как проходит работа</h4>
+                    <p class="methods__column-text">
+                      Вместе мы исследуем мысли и поведенческие привычки,
+                      которые поддерживают трудности. Учимся замечать
+                      автоматические реакции, проверять убеждения и постепенно
+                      пробовать новые способы поведения.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- DBT -->
+            <details class="methods__item">
+              <summary class="methods__summary">
+                <div class="methods__item-head">
+                  <span class="methods__abbr">DBT</span>
+                  <h3 class="methods__item-title">
+                    Диалектическая поведенческая терапия
+                  </h3>
+                </div>
+
+                <span class="methods__icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="methods__body">
+                <p class="methods__description">
+                  Помогает развивать эмоциональную регуляцию,
+                  стрессоустойчивость, навыки общения и способность выдерживать
+                  сильные эмоции, не разрушая себя и отношения.
+                </p>
+
+                <div class="methods__details">
+                  <div class="methods__column">
+                    <h4 class="methods__label">Основной фокус</h4>
+                    <ul class="methods__points">
+                      <li>Эмоциональная нестабильность</li>
+                      <li>Сильные и интенсивные переживания</li>
+                      <li>Импульсивные реакции</li>
+                      <li>Трудности в отношениях</li>
+                    </ul>
+                  </div>
+
+                  <div class="methods__column">
+                    <h4 class="methods__label">Как проходит работа</h4>
+                    <p class="methods__column-text">
+                      Осваиваем навыки осознанности, переносимости стресса,
+                      регуляции эмоций и межличностной эффективности. Учимся
+                      принимать свои переживания и одновременно менять то, что
+                      мешает жить.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- ACT -->
+            <details class="methods__item">
+              <summary class="methods__summary">
+                <div class="methods__item-head">
+                  <span class="methods__abbr">ACT</span>
+                  <h3 class="methods__item-title">
+                    Терапия принятия и ответственности
+                  </h3>
+                </div>
+
+                <span class="methods__icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="methods__body">
+                <p class="methods__description">
+                  Помогает развивать психологическую гибкость, уменьшать
+                  внутреннюю борьбу и учиться жить в соответствии со своими
+                  ценностями, даже когда сложные чувства остаются.
+                </p>
+
+                <div class="methods__details">
+                  <div class="methods__column">
+                    <h4 class="methods__label">Основной фокус</h4>
+                    <ul class="methods__points">
+                      <li>Тревога и внутреннее напряжение</li>
+                      <li>Избегание неприятных переживаний</li>
+                      <li>Внутренние конфликты</li>
+                      <li>Поиск личных ценностей и ориентиров</li>
+                    </ul>
+                  </div>
+
+                  <div class="methods__column">
+                    <h4 class="methods__label">Как проходит работа</h4>
+                    <p class="methods__column-text">
+                      Учимся замечать свои мысли и чувства, не пытаясь постоянно
+                      контролировать или подавлять их. Определяем личные
+                      ценности и находим способы действовать в соответствии с
+                      ними.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Схема-терапия -->
+            <details class="methods__item">
+              <summary class="methods__summary">
+                <div class="methods__item-head">
+                  <span class="methods__abbr">ST</span>
+                  <h3 class="methods__item-title">Схема-терапия</h3>
+                </div>
+
+                <span class="methods__icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="methods__body">
+                <p class="methods__description">
+                  Позволяет глубже понять устойчивые модели отношений с собой и
+                  другими, которые сформировались в течение жизни.
+                </p>
+
+                <div class="methods__details">
+                  <div class="methods__column">
+                    <h4 class="methods__label">Основной фокус</h4>
+                    <ul class="methods__points">
+                      <li>Глубинные убеждения о себе и окружающих</li>
+                      <li>Повторяющиеся проблемы в отношениях</li>
+                      <li>Неудовлетворённые эмоциональные потребности</li>
+                      <li>Привычные стратегии поведения</li>
+                    </ul>
+                  </div>
+
+                  <div class="methods__column">
+                    <h4 class="methods__label">Как проходит работа</h4>
+                    <p class="methods__column-text">
+                      Исследуем глубинные убеждения, эмоциональные потребности и
+                      привычные стратегии, которые продолжают влиять на взрослую
+                      жизнь. Постепенно учимся распознавать и менять
+                      неадаптивные модели.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- EMDR -->
+            <details class="methods__item">
+              <summary class="methods__summary">
+                <div class="methods__item-head">
+                  <span class="methods__abbr">EMDR</span>
+                  <h3 class="methods__item-title">
+                    Десенсибилизация и переработка движениями глаз
+                  </h3>
+                </div>
+
+                <span class="methods__icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="methods__body">
+                <p class="methods__description">
+                  Метод работы с травматическим опытом и эмоционально
+                  заряженными воспоминаниями, когда прошлое продолжает влиять на
+                  настоящее.
+                </p>
+
+                <div class="methods__details">
+                  <div class="methods__column">
+                    <h4 class="methods__label">Основной фокус</h4>
+                    <ul class="methods__points">
+                      <li>Травматический опыт</li>
+                      <li>Болезненные воспоминания</li>
+                      <li>Сильные эмоциональные реакции</li>
+                      <li>Последствия пережитых событий</li>
+                    </ul>
+                  </div>
+
+                  <div class="methods__column">
+                    <h4 class="methods__label">Как проходит работа</h4>
+                    <p class="methods__column-text">
+                      Работа проводится поэтапно, с учётом готовности и
+                      состояния клиента. Используется билатеральная стимуляция,
+                      например движения глаз или попеременные постукивания, в
+                      процессе переработки воспоминаний.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="methods__conclusion">
+          <span class="methods__conclusion-label">МОЙ ПРИНЦИП РАБОТЫ</span>
+          <p class="methods__conclusion-text">
+            Мне важно понять, почему проблема возникла, что поддерживает её
+            сейчас и что необходимо изменить, чтобы результат сохранялся не
+            только во время терапии, но и в повседневной жизни.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <section class="contact" id="contact">
+        <div class="contact__inner container">
+          <div class="contact__content">
+            <h2 class="contact__title">
+              Записаться<br />
+              на консультацию
+            </h2>
+
+            <p class="contact__text">
+              Напишите мне удобным способом — я отвечу в течение дня. В
+              сообщении можете коротко описать, с чем хотите разобраться, и
+              указать удобное для вас время первой встречи.
+            </p>
+
+            <div class="contact__actions">
+              <a
+                href="https://wa.me/37125945207"
+                class="contact__button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+                <svg class="contact__button-icon" aria-hidden="true">
+                  <use href="./src/img/symbol-defs.svg#icon-arrow-right"></use>
+                </svg>
+              </a>
+
+              <a
+                href="https://t.me/Elnara_Pavlenko"
+                class="contact__button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Telegram
+                <svg class="contact__button-icon" aria-hidden="true">
+                  <use href="./src/img/symbol-defs.svg#icon-arrow-right"></use>
+                </svg>
+              </a>
+
+              <a
+                href="mailto:elnarapavlenko2@gmail.com"
+                class="contact__button"
+              >
+                Написать на почту
+                <svg class="contact__button-icon" aria-hidden="true">
+                  <use href="./src/img/symbol-defs.svg#icon-arrow-right"></use>
+                </svg>
+              </a>
+            </div>
+
+            <div class="contact__details">
+              <p>
+                WhatsApp:
+                <a
+                  href="https://wa.me/37125945207"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >+371 259 452 07</a
+                >
+              </p>
+
+              <p>
+                Telegram:
+                <a
+                  href="https://t.me/Elnara_Pavlenko"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >@Elnara_Pavlenko</a
+                >
+              </p>
+
+              <p>
+                Email:
+                <a href="mailto:elnarapavlenko2@gmail.com">
+                  elnarapavlenko2@gmail.com
+                </a>
+              </p>
+            </div>
+
+            <div class="contact__meta">
+              <div class="contact__meta-item">
+                <span class="contact__meta-label">Формат</span>
+                <span class="contact__meta-value">Онлайн</span>
+              </div>
+
+              <div class="contact__meta-item">
+                <span class="contact__meta-label">Длительность</span>
+                <span class="contact__meta-value">60 минут</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </footer>
+
+    <div class="header--modal">
+      <ul class="header__list--modal">
+        <li class="header__item--modal">
+          <a href="#about">Обо мне</a>
         </li>
-        <li class="header__item reveal reveal--left">
-          Работаю в методах КПТ, DBT и EMDR
+
+        <li class="header__item--modal">
+          <a href="#certificates">Образование</a>
         </li>
-        <li class="header__item reveal reveal--left">
-          Помогаю разобраться в себе
+
+        <li class="header__item--modal">
+          <a href="#methods">Подходы</a>
+        </li>
+
+        <li class="header__item--modal">
+          <a href="#contact">Контакты</a>
+        </li>
+
+        <li class="header__item--modal">
+          <a href="#contact" class="header__button--modal"> Записаться </a>
         </li>
       </ul>
-      <button
-        class="header__button header__item reveal reveal--bottom"
-        type="button"
-      >
-        Мои услуги
+
+      <button class="header__button--burger close" type="button">
+        <svg class="header__button--burger-svg">
+          <use href="/src/img/symbol-defs.svg#icon-clear"></use>
+        </svg>
       </button>
-      <img
-        class="header__img reveal reveal--right"
-        src="./src/img/header-img.jpg"
-        width="600"
-        height="600"
-      />
-    </header>
+    </div>
     <script type="module" src="./src/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script>
+      const lightbox = GLightbox({
+        selector: ".certificates__link",
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+      });
+    </script>
   </body>
 </html>
