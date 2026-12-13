@@ -5,7 +5,8 @@ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')
 nav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
 document.addEventListener('click',event=>{if(!event.target.closest('.header'))closeMenu();});
-window.matchMedia('(min-width: 1001px)').addEventListener('change',closeMenu);
+function onMediaChange(query, handler) { if (query.addEventListener) query.addEventListener('change', handler); else if (query.addListener) query.addListener(handler); }
+onMediaChange(window.matchMedia('(min-width: 1001px)'), closeMenu);
 const dialog=document.querySelector('#booking');
 const form=document.querySelector('#booking-form');
 const topic=document.querySelector('#topic');
@@ -29,40 +30,98 @@ const links=[...nav.querySelectorAll('a[href^="#"]:not(.button)')];
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){for(const link of links){if(link.hash===`#${entry.target.id}`)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}}}},{rootMargin:'-25% 0px -55% 0px'});for(const link of links){const section=document.querySelector(link.hash);if(section)observer.observe(section);}}
 document.querySelector('#year').textContent=new Date().getFullYear();
 
-// Scroll to the document origin, not the sticky header.
-for (const link of document.querySelectorAll('a[href="#top"]')) {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top: 0, left: 0, behavior: reduced ? 'instant' : 'smooth'});
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+// Keep browser restoration separate from intentional smooth anchor navigation.
+const scrollState = window.elnaraScroll;
+let restoringScroll = scrollState && scrollState.restore !== null;
+let certificateScroll = null;
+function saveScroll() {
+  if (restoringScroll || !scrollState) return;
+  try { sessionStorage.setItem(scrollState.key, String(certificateScroll === null ? window.scrollY : certificateScroll)); } catch (_) {}
+}
+window.addEventListener('scroll', saveScroll, {passive: true});
+window.addEventListener('pagehide', saveScroll);
+function restoreScroll() {
+  if (!restoringScroll) return;
+  window.scrollTo(0, scrollState.restore);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, scrollState.restore);
+    restoringScroll = false;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    saveScroll();
   });
 }
+if (restoringScroll) {
+  if (document.readyState === 'complete') restoreScroll();
+  else window.addEventListener('load', restoreScroll, {once:true});
+} else {
+  window.addEventListener('load', saveScroll, {once:true});
+}
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.classList.contains('skip-link')) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reduced ? 'auto' : 'smooth';
+    if (link.hash === '#top') window.scrollTo({top: 0, left: 0, behavior});
+    else target.scrollIntoView({block: 'start', behavior});
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  });
+}
+
+// A fixed overlay works even on iOS versions without native dialog support.
 const viewer = document.querySelector('#certificate-viewer');
 const certificateImage = document.querySelector('#certificate-image');
 const certificateTitle = document.querySelector('#certificate-title');
 const certificateOriginal = document.querySelector('#certificate-original');
+const certificateLoading = document.querySelector('#certificate-loading');
+const certificateClose = viewer.querySelector('.certificate-viewer__close');
 let certificateOpener = null;
+function closeCertificate() {
+  if (viewer.hidden) return;
+  viewer.hidden = true;
+  certificateImage.removeAttribute('src');
+  certificateImage.hidden = true;
+  document.body.classList.remove('certificate-open');
+  document.body.style.removeProperty('--certificate-scroll');
+  const y = certificateScroll;
+  certificateScroll = null;
+  if (certificateOpener) certificateOpener.focus({preventScroll: true});
+  window.scrollTo(0, y || 0);
+  saveScroll();
+}
 for (const link of document.querySelectorAll('[data-certificate]')) {
   link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     certificateOpener = link;
+    certificateScroll = window.scrollY;
     certificateTitle.textContent = link.dataset.certificate;
-    certificateImage.src = link.href;
     certificateImage.alt = link.querySelector('img').alt;
     certificateOriginal.href = link.href;
-    viewer.showModal();
-    document.body.classList.add('dialog-open');
+    certificateLoading.textContent = 'Загрузка документа…';
+    certificateLoading.hidden = false;
+    certificateImage.hidden = true;
+    certificateImage.onload = () => { if (!viewer.hidden) { certificateLoading.hidden = true; certificateImage.hidden = false; } };
+    certificateImage.onerror = () => { if (!viewer.hidden) { certificateLoading.textContent = 'Не удалось загрузить изображение. Откройте оригинал по ссылке ниже.'; } };
+    viewer.hidden = false;
+    document.body.style.setProperty('--certificate-scroll', `-${certificateScroll}px`);
+    document.body.classList.add('certificate-open');
+    certificateImage.src = link.dataset.preview || link.href;
+    certificateClose.focus({preventScroll:true});
   });
 }
-viewer.querySelector('.certificate-viewer__close').addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-viewer.addEventListener('close', () => {
-  document.body.classList.remove('dialog-open');
-  certificateImage.removeAttribute('src');
-  certificateOpener?.focus({preventScroll: true});
+certificateClose.addEventListener('click', closeCertificate);
+viewer.addEventListener('click', event => { if (event.target === viewer) closeCertificate(); });
+document.addEventListener('keydown', event => {
+  if (viewer.hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); closeCertificate(); }
+  if (event.key === 'Tab') {
+    const controls = [certificateClose, certificateOriginal];
+    if (event.shiftKey && document.activeElement !== controls[1]) { event.preventDefault(); controls[1].focus(); }
+    else if (!event.shiftKey && document.activeElement !== controls[0]) { event.preventDefault(); controls[0].focus(); }
+  }
 });
 
 // Reveal individual content blocks once they enter the viewport.
@@ -129,7 +188,7 @@ function initScrollReveals() {
     const element = event.target.closest('.scroll-reveal--pending, .scroll-reveal--visible');
     if (element) reveal(element, false);
   });
-  motion.addEventListener('change', event => {
+  onMediaChange(motion, event => {
     if (!event.matches) return;
     observer.disconnect();
     for (const element of items.keys()) reveal(element, false);
